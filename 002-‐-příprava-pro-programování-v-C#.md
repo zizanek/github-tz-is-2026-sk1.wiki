@@ -1,60 +1,79 @@
 # Příprava pro programování v C#
 
-## 1. Instalace
+## 1. Instalace nástrojů
 
 1. **.NET SDK**  
-   - stáhneme z [https://dotnet.microsoft.com/en-us/download](https://dotnet.microsoft.com/en-us/download)  
-   - SDK obsahuje vše potřebné pro kompilaci a běh C# programů  
+   - Stáhněte z oficiálního webu: [https://dotnet.microsoft.com/en-us/download](https://dotnet.microsoft.com/en-us/download)  
+   - Doporučeno: verze **.NET 8 (LTS)** nebo novější.  
+   - *Poznámka:* Vždy stahujte instalační balíček označený jako **SDK** (obsahuje kompilátor, nástroje i běhové prostředí), nikoli pouze Runtime.
 
 2. **Visual Studio Code**  
-   - stáhneme systémový instalátor z [https://code.visualstudio.com/Download](https://code.visualstudio.com/Download)  
+   - Stáhněte instalátor pro svůj operační systém: [https://code.visualstudio.com/Download](https://code.visualstudio.com/Download)  
 
-3. **Rozšíření ve VS Code**
-   - **C# Dev Kit** – hlavní rozšíření pro C# od Microsoftu  
-     - moderní, rychlé, podpora .NET 8/9  
-     - integrované ladění bez nutnosti generovat `launch.json`  
-   - **.NET Install Tool**  
-     - pomocník pro VS Code, který kontroluje instalaci .NET SDK a umí nabídnout stažení  
-     - není to SDK, jen podpora pro rozšíření  
+3. **Rozšíření ve VS Code** (instaluje se v záložce Extensions – zkratka `Ctrl + Shift + X`):
+   - **`C#` (Base language support for C#)** od Microsoftu:
+     - Zajišťuje barevné zvýraznění syntaxe, inteligentní našeptávání kódu (IntelliSense) a možnost ladění (debugging).
+     - **Nevyžaduje žádné přihlašování ani zakládání účtů.**
+   - *Poznámka:* Neinstalujte rozšíření *C# Dev Kit* – to vyžaduje přihlášení k Microsoft účtu a pro naše účely není potřeba.
 
 ---
 
 ## 2. Ověření instalace
 
-V terminálu (VS Code nebo Windows) spustíme:  
+Otevřete terminál (ve Windows PowerShell / Příkazový řádek, případně integrovaný terminál ve VS Code pomocí zkratky `Ctrl + ~`):
 
 ```bash
 dotnet --version
 ```
 
+Pokud se vypíše číslo nainstalované verze (např. `8.0.xxx` nebo novější), prostředí je připraveno k použití.
+
 ---
 
-## 3. Příklad založení projektu/programu a následné spuštění
+## 3. Založení a spuštění projektu
 
-`dotnet new console -o <název-programu>`
+Při zakládání a pojmenovávání složek **nikdy nepoužívejte mezery ani diakritiku**.
 
-`cd <název-programu>`
+### Postup krok za krokem:
 
-`dotnet run` nebo `dotnet build`
+1. **Vytvoření nového konzolového projektu v terminálu:**
+   ```bash
+   dotnet new console -o program001-vypis-rady
+   ```
 
-Programy v rámci cvičení budu pojmenovávat systematicky (samozřejmě vy si je můžete pojmenovat, jak uznáte za vhodné, ale je dobré si zvolit nějaký systém).
+2. **Přechod do vytvořené složky:**
+   ```bash
+   cd program001-vypis-rady
+   ```
 
-Příklad:
-```
-program001-vypis-rady
-program002-soucet-cifer
+3. **Otevření projektu ve VS Code:**
+   ```bash
+   code .
+   ```
+   *(Příkaz `code .` otevře aktuální složku jako pracovní prostor. Je to zásadní krok pro to, aby editor viděl celý projekt a správně nabízel nápovědu.)*
 
-atd.
+4. **Sestavení a spuštění programu:**
+   ```bash
+   dotnet run
+   ```
+   *(Příkaz `dotnet build` slouží k pouhé kontrole kompilace a syntaktických chyb bez spuštění.)*
 
-```
+### Doporučený systém pojmenování:
+Pro pořádek v souborech během cvičení budeme projekty systematicky číslovat:
+- `program001-vypis-rady`
+- `program002-soucet-cifer`
+- `program003-pocet-bodu`
 
 ---
 
 ## 4. Rozdíl mezi Run a Debug
 
+- **Run (`dotnet run`)**  
+  - Standardní spuštění programu přímo v okně terminálu.  
+  - Vhodné pro běžný běh i pro programy, které čtou vstup od uživatele z klávesnice (`Console.ReadLine`).
 
-- **Run** → jen spustí program, výstup se zobrazí v terminálu.  
-- **Debug** → spustí program pod kontrolou debuggeru:
-  - možnost zastavit kód na breakpointech  
-  - krokovat 
-  - sledovat hodnoty proměnných  
+- **Debug (Ladění pod kontrolou debuggeru – klávesa `F5`)**  
+  - Spustí program v režimu podrobného sledování běhu:
+    - **Breakpoint (`F9`):** Kliknutím vlevo od čísla řádku (nebo stiskem `F9`) vložíte červený bod, na kterém se vykonávání programu zastaví.
+    - **Krokování (`F10` – krok přes / `F11` – krok dovnitř):** Procházení programu řádek po řádku.
+    - **Sledování proměnných (Variables / Watch):** Možnost v reálném čase sledovat, jak se proměnné v paměti plní a mění hodnoty.
