@@ -4,44 +4,42 @@
 
 1. **.NET SDK**  
    - Stáhněte z oficiálního webu: [https://dotnet.microsoft.com/en-us/download](https://dotnet.microsoft.com/en-us/download)  
-   - Doporučeno: verze **.NET 8 (LTS)** nebo novější.  
-   - *Poznámka:* Vždy stahujte instalační balíček označený jako **SDK** (obsahuje kompilátor, nástroje i běhové prostředí), nikoli pouze Runtime.
+   - Doporučeno: aktuální verze **.NET 10 (LTS)**.  
+   - *Poznámka:* Vždy stahujte **SDK** (Software Development Kit), nikoliv pouze Runtime. SDK obsahuje kompilátor, nástroje i běhové prostředí.
 
 2. **Visual Studio Code**  
-   - Stáhněte instalátor pro svůj operační systém: [https://code.visualstudio.com/Download](https://code.visualstudio.com/Download)  
+   - Stáhněte systémový instalátor: [https://code.visualstudio.com/Download](https://code.visualstudio.com/Download)  
 
-3. **Rozšíření ve VS Code** (instaluje se v záložce Extensions – zkratka `Ctrl + Shift + X`):
-   - **`C#` (Base language support for C#)** od Microsoftu:
-     - Zajišťuje barevné zvýraznění syntaxe, inteligentní našeptávání kódu (IntelliSense) a možnost ladění (debugging).
-     - **Nevyžaduje žádné přihlašování ani zakládání účtů.**
-   - *Poznámka:* Neinstalujte rozšíření *C# Dev Kit* – to vyžaduje přihlášení k Microsoft účtu a pro naše účely není potřeba.
+3. **Rozšíření ve VS Code** (instalují se v záložce Extensions přes zkratku `Ctrl + Shift + X`):  
+   - Nainstalujte rozšíření **`C#`** (*Base language support for C#* od Microsoftu).  
+   - **Důležité:** Neinstalujte rozšíření *C# Dev Kit*. Základní rozšíření *C#* nevyžaduje **žádné přihlašování ani zakládání účtů** a obsahuje veškerou podporu: doplňování kódu (IntelliSense), kontrolu chyb i ladění.
 
 ---
 
 ## 2. Ověření instalace
 
-Otevřete terminál (ve Windows PowerShell / Příkazový řádek, případně integrovaný terminál ve VS Code pomocí zkratky `Ctrl + ~`):
+Otevřete terminál (ve Windows např. PowerShell nebo integrovaný terminál ve VS Code přes zkratku `Ctrl + ~`):
 
 ```bash
 dotnet --version
 ```
 
-Pokud se vypíše číslo nainstalované verze (např. `8.0.xxx` nebo novější), prostředí je připraveno k použití.
+Pokud se vypíše číslo verze začínající na `10.0.xxx`, prostředí je správně nainstalováno a připraveno.
 
 ---
 
 ## 3. Založení a spuštění projektu
 
-Při zakládání a pojmenovávání složek **nikdy nepoužívejte mezery ani diakritiku**.
+Při vytváření projektů nepoužívejte v názvech mezery ani diakritiku.
 
-### Postup krok za krokem:
+### Postup v terminálu krok za krokem:
 
-1. **Vytvoření nového konzolového projektu v terminálu:**
+1. **Vytvoření nového konzolového projektu:**
    ```bash
    dotnet new console -o program001-vypis-rady
    ```
 
-2. **Přechod do vytvořené složky:**
+2. **Přechod do složky projektu:**
    ```bash
    cd program001-vypis-rady
    ```
@@ -50,7 +48,7 @@ Při zakládání a pojmenovávání složek **nikdy nepoužívejte mezery ani d
    ```bash
    code .
    ```
-   *(Příkaz `code .` otevře aktuální složku jako pracovní prostor. Je to zásadní krok pro to, aby editor viděl celý projekt a správně nabízel nápovědu.)*
+   *(Příkaz `code .` otevře aktuální složku jako pracovní prostor. Otevření celé složky projektu je klíčové pro správné fungování nápovědy a ladění!)*
 
 4. **Sestavení a spuštění programu:**
    ```bash
@@ -58,22 +56,22 @@ Při zakládání a pojmenovávání složek **nikdy nepoužívejte mezery ani d
    ```
    *(Příkaz `dotnet build` slouží k pouhé kontrole kompilace a syntaktických chyb bez spuštění.)*
 
-### Doporučený systém pojmenování:
-Pro pořádek v souborech během cvičení budeme projekty systematicky číslovat:
+### Doporučená konvence pojmenování:
+Pro přehlednost v souborech během cvičení budeme projekty číslovat:
 - `program001-vypis-rady`
 - `program002-soucet-cifer`
 - `program003-pocet-bodu`
 
 ---
 
-## 4. Rozdíl mezi Run a Debug
+## 4. Běh programu: Run vs. Debug
 
 - **Run (`dotnet run`)**  
-  - Standardní spuštění programu přímo v okně terminálu.  
-  - Vhodné pro běžný běh i pro programy, které čtou vstup od uživatele z klávesnice (`Console.ReadLine`).
+  - Standardní spuštění programu přímo v terminálu.  
+  - Vhodné pro běžné testování aplikací, které vyžadují vstup z klávesnice (`Console.ReadLine`).
 
-- **Debug (Ladění pod kontrolou debuggeru – klávesa `F5`)**  
-  - Spustí program v režimu podrobného sledování běhu:
-    - **Breakpoint (`F9`):** Kliknutím vlevo od čísla řádku (nebo stiskem `F9`) vložíte červený bod, na kterém se vykonávání programu zastaví.
-    - **Krokování (`F10` – krok přes / `F11` – krok dovnitř):** Procházení programu řádek po řádku.
-    - **Sledování proměnných (Variables / Watch):** Možnost v reálném čase sledovat, jak se proměnné v paměti plní a mění hodnoty.
+- **Debug (Ladění přes klávesu `F5`)**  
+  - Spustí program v režimu podrobného sledování. Umožňuje:
+    - **Breakpoint (`F9`):** Zastavit vykonávání programu na vybraném řádku dříve, než se provede.
+    - **Krokování (`F10` / `F11`):** Procházet kód instrukci po instrukci a sledovat chování řádek po řádku.
+    - **Sledování proměnných (Variables / Watch):** V reálném čase vidět aktuální hodnoty uložené v paměti počítače.
