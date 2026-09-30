@@ -13,6 +13,9 @@ Tento program slouží k procvičení základních stavebních kamenů jazyka C#
 ```csharp
 string again = "a";
 
+// Řídicí cyklus aplikace:
+// .ToLower() převede vstup na malá písmena, takže program pokračuje při zadání 'a' i 'A'.
+// Jakýkoliv jiný vstup program ukončí.
 while (again.ToLower() == "a")
 {
     Console.Clear();
