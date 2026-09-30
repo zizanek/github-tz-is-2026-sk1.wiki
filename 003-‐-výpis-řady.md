@@ -1,3 +1,41 @@
+# Úvod: Základní skladba programu
+
+Než začneme psát konkrétní řádky kódu, je důležité pochopit, jak je většina programů (od nejjednodušších konzolových úloh až po rozsáhlé systémy) vnitřně strukturována.
+
+Téměř každý algoritmus se v zásadě skládá ze tří až čtyř navazujících fází:
+
+```
+┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
+│     VSTUP       │ ──> │     LOGIKA      │ ──> │     VÝSTUP      │
+│ (Input / Data)  │     │  (Algoritmus)   │     │ (Output / Zobra)│
+└─────────────────┘     └─────────────────┘     └─────────────────┘
+         ▲                                               │
+         └──────────── [ŘÍDICÍ SMYČKA / OPAKOVÁNÍ] ──────┘
+```
+
+1. **Příprava a Vstup (Input):**
+   * Získání dat potřebných pro běh programu (od uživatele z klávesnice, ze souboru nebo ze sítě).
+   * V této fázi je klíčová **validace** – program musí data zkontrolovat dříve, než s nimi začne cokoliv dělat.
+   * U začátečnických programů tato část často zabírá **nejvíce řádků kódu**, protože ošetřujeme překlepy a neplatné zadání uživatele.
+
+2. **Logika / Výpočet (Processing):**
+   * Samotné „jádro“ algoritmu (výpočty, cykly, podmínky, transformace dat).
+   * U jednoduchých úloh bývá tato část **překvapivě krátká** – často jen 3 až 5 řádků čisté matematiky nebo logiky. 
+   * Zde se řeší podstata problému odděleně od toho, jak se data načetla nebo jak se budou zobrazovat.
+
+3. **Výstup (Output):**
+   * Prezentace výsledků uživateli (výpis do konzole, uložení do souboru, zobrazení v grafickém rozhraní).
+   * Správný výstup by měl být přehledný, srozumitelný a měl by obsahovat i kontext (např. rekapitulaci vstupních hodnot, aby uživatel věděl, k čemu výsledek patří).
+
+4. **Řídicí smyčka (Application Lifecycle):**
+   * Zajišťuje, aby program po jednom výpočtu hned neskončil, ale umožnil uživateli celou akci zopakovat nebo program korektně ukončit.
+
+Při čtení i psaní kódu je dobré si všímat, kde jedna fáze končí a druhá začíná. Tento návyk vám později výrazně usnadní rozdělování programů do samostatných funkcí a metod.
+
+---
+
+---
+
 # Program: Výpis aritmetické řady čísel
 
 Tento program slouží k procvičení základních stavebních kamenů jazyka C#:
