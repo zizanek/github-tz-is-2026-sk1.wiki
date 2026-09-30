@@ -87,3 +87,16 @@ Aby mohl být jakýkoliv postup považován za skutečný algoritmus, musí spl�
 
 * **Ze života:** Zpomalený videozáznam sporného momentu ve fotbale. Místo abyste sledovali zápas v plné rychlosti, zastavíte čas přesně v okamžiku faulu, krok za krokem posouváte snímky a detailně zkoumáte postavení každého hráče na hřišti.
 * **Odborně:** Proces hledání a odstraňování chyb v programu za pomoci nástroje **Debugger**. Umožňuje zastavit běh aplikace na zvoleném řádku (**Breakpoint**), procházet kód instrukci po instrukci (**Krokování**) a přímo sledovat proměnné v paměti v reálném čase.
+
+---
+
+## 9. Konzole a terminál (Příkazový řádek)
+
+* **Ze života:** Vysílačka dispečera versus dotykový displej mobilu. Když klikáte na ikony a tlačítka v grafickém prostředí (okna, myš), jste v roli běžného uživatele, který si vybírá z předem připravené nabídky. Když ale sednete k terminálu, mluvíte s počítačem napřímo – zadáte přesný textový příkaz a počítač jej okamžitě vykoná. Je to nejrychlejší cesta pod kapotu operačního systému bez zbytečných klikacích oklik.
+* **Odborně:** **Konzole / Terminál (CLI – Command Line Interface)** je textové uživatelské rozhraní sloužící k zadávání příkazů operačnímu systému a spouštění programů bez grafického rozhraní (GUI).
+
+### Proč je terminál pro programátora zcela zásadní:
+1. **Nezávislost na grafickém klikání:** Každé klikací tlačítko ve vývojovém prostředí na pozadí stejně jen spustí textový příkaz (např. `dotnet run`). Programátor, který ovládá terminál, rozumí tomu, co se v systému doopravdy děje, a není bezradný, když tlačítko selže.
+2. **Rychlost a automatizace:** Vytvořit nový projekt (`dotnet new console -o muj-program`), přeložit kód nebo spustit testy trvá v terminálu sekundu a lze to snadno automatizovat do skriptů.
+3. **Svět serverů a cloudu:** Většina webových serverů, cloudových služeb a kontejnerů (např. Docker, Linux servery) vůbec žádnou grafickou plochu ani myš nemá. Spravují se výhradně vzdáleným terminálem.
+4. **Práce s verzovacími nástroji:** Standardem profesionální práce je systém Git (např. GitHub), jehož plnou sílu, rychlost a diagnostiku chyb máte plně v rukou právě přes příkazový řádek.
