@@ -4,11 +4,21 @@ Tato stránka slouží jako startovní můstek pro každého, kdo s programován
 
 ---
 
-## 1. Algoritmus
+## 1. Algoritmus a jeho základní vlastnosti
 
 * **Ze života:** Kuchařský recept nebo návod na sestavení skříně z IKEA. Pokud je v receptu napsáno: *„Vezmi 2 vejce, rozklepni je do misky, míchej 2 minuty, osol špetkou soli,“* i člověk, který nikdy nevařil, připraví míchaná vajíčka. Pokud by v návodu stálo jen *„Udělej nějak vajíčka,“* výsledek bude pokaždé jiný nebo žádný.
 * **Odborně:** Algoritmus je přesný, jednoznačný a konečný postup krok za krokem, který pro zadané vstupní hodnoty vede vždy ke správnému výsledku v konečném čase.
 * **Klíčová vlastnost:** Počítač nepřemýšlí, nedomýšlí si kontext a nemá intuici. Udělá naprosto přesně to, co mu napíšete – i kdyby to byla zjevná hloupost.
+
+### Základní vlastnosti algoritmu:
+Aby mohl být jakýkoliv postup považován za skutečný algoritmus, musí splňovat tato pravidla:
+
+1. **Elementárnost (jednoduchost kroků):** Postup se skládá z konečného počtu jednoduchých a pro vykonavatele (počítač) srozumitelných kroků.
+2. **Determinovanost (jednoznačnost):** V každém okamžiku běhu algoritmu musí být naprosto zřejmé, jaký krok má následovat. Pro stejná vstupní data musí algoritmus dospět vždy ke stejnému výsledku.
+3. **Konečnost (finitnost):** Běh algoritmu musí vždy po konečném počtu kroků skončit. Algoritmus nesmí uváznout v nekonečné smyčce.
+4. **Rezultativnost (výslednost):** Algoritmus musí po svém skončení předat konkrétní výsledek (řešení dané úlohy).
+5. **Obecnost (hromadnost):** Algoritmus neřeší pouze jeden izolovaný případ (např. *„sečti 3 a 5“*), ale celou třídu stejných úloh pro různé povolené vstupy (např. *„sečti libovolná dvě celá čísla $A$ a $B$“*).
+6. **Vstup a výstup (input / output):** Algoritmus přebírá definovaná vstupní data ze zadané množiny a transformuje je na výstupní data.
 
 ---
 
