@@ -168,3 +168,46 @@ while (current <= last)
 1. Co se stane, pokud uživatel zadá `first = 20` a `last = 5`? Proč je před výpisem zařazena podmínka `if (first <= last)`?
 2. Jaké klíčové slovo v metodě `int.TryParse` umožňuje předat proměnnou tak, aby do ní metoda mohla zapsat výsledek?
 3. Jak by bylo potřeba upravit podmínku a přičítání v cyklu, kdybychom chtěli vytvořit **sestupnou řadu** (např. od 100 do 0)?
+
+---
+
+## 7. Dobré programátorské návyky (Best Practices)
+
+Na tomto prvním programu si můžeme ukázat několik základních pravidel profesionálního vývoje, která odlišují kvalitní software od narychlo sepsaného skriptu.
+
+---
+
+### 1. Uživatel nesmí tápat (Informativní UI)
+Program běží v textové konzoli, kde uživatel nevidí žádná tlačítka ani nápovědu. O to důležitější je jasná komunikace:
+* **Přesné výzvy:** Místo vágního textu `Zadejte číslo:` uveďte `Zadejte první číslo řady (celé číslo):`. Uživatel musí předem vědět, jaký formát program očekává.
+* **Konstruktivní chybové hlášky:** Nestačí napsat `Chyba!`. Řekněte, v čem problém spočívá a co má uživatel udělat pro nápravu (`Nezadali jste celé číslo. Zadejte hodnotu znovu:`).
+* **Zpětná vazba (rekapitulace):** Před spuštěním samotného výpočtu program zopakuje zadané hodnoty. Uživatel si tak okamžitě ověří, s jakými daty aplikace reálně pracuje.
+
+---
+
+### 2. Předpokládejte neplatný vstup (Defenzivní programování)
+Uživatelé dělají chyby, překlepy nebo program testují nečekanými vstupy:
+* Nikdy se nespoléhejte na metody, které při chybě spadnou (`int.Parse`).
+* Používejte bezpečné parsování (`int.TryParse`) v kombinaci s cyklem, který aplikaci udrží v chodu, dokud nezíská korektní data.
+* Aplikace nesmí za žádných okolností skončit neošetřenou výjimkou (červeným chybovým výpisem v konzoli).
+
+---
+
+### 3. Kontrola logických mezí, nejen datových typů
+To, že uživatel zadá platné číslo typu `int`, ještě neznamená, že dává v kontextu úlohy smysl:
+* Diference `step = 0` je formálně platné celé číslo, ale pro cyklus `while (current <= last)` znamená okamžité zamrznutí v nekonečné smyčce.
+* Vždy hlídejte logické podmínky domény problému (např. `step > 0`).
+
+---
+
+### 4. Anglické názvy identifikátorů (Clean Code)
+Ačkoliv texty vypisované uživateli jsou v češtině, zdrojový kód píšeme podle mezinárodních standardů:
+* Proměnné (`first`, `last`, `step`, `current`, `again`) i názvy metod volíme v angličtině.
+* V praxi se software vyvíjí v mezinárodních týmech, s mezinárodními knihovnami a verzovacími nástroji. Míchání češtiny do kódu zhoršuje čitelnost a profesionalitu projektu.
+
+---
+
+### 5. Ochrana před hodnotami `null`
+Moderní C# klade velký důraz na bezpečnost práce s pamětí:
+* Metoda `Console.ReadLine()` může za určitých okolností vrátit prázdný odkaz (`null`).
+* Použitím operátoru sloučení s hodnotou null (`?? ""`) předcházíme pádům na `NullReferenceException` a zbavujeme kód varování kompilátoru.
