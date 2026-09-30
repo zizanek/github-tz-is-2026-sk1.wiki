@@ -90,7 +90,18 @@ Aby mohl být jakýkoliv postup považován za skutečný algoritmus, musí spl�
 
 ---
 
-## 9. Konzole a terminál (Příkazový řádek)
+## 9. Integrované vývojové prostředí (IDE)
+
+* **Ze života:** Špičkově vybavená truhlářská nebo kutilská dílna. Kód můžete napsat i v obyčejném Poznámkovém bloku (stejně jako prkno můžete pižlat kapesním nožíkem). V moderní dílně (IDE) máte ale po ruce stůl se svěrákem, laserové pravítko, elektrickou pilu, odsávání pilin i sadu ochranných brýlí. Všechno máte na jednom místě, po ruce a sladěné dohromady.
+* **Odborně:** **IDE (Integrated Development Environment)** je softwarový balík sdružující všechny nástroje nutné pro vývoj do jednoho rozhraní:
+  * **Chytrý editor kódu:** Zvýrazňuje syntaxi, doplňuje kód (IntelliSense) a ihned červeně podtrhává chyby.
+  * **Propojení s kompilátorem:** Umožňuje přeložit a sestavit projekt stiskem jediné klávesy.
+  * **Integrovaný debugger:** Umožňuje zastavovat program a procházet řádky bez externích nástrojů.
+  * **Příklady:** Visual Studio, JetBrains Rider, nebo modulární editor **Visual Studio Code** doplněný o příslušná rozšíření pro daný jazyk (např. C#).
+
+---
+
+## 10. Konzole a terminál (Příkazový řádek)
 
 * **Ze života:** Vysílačka dispečera versus dotykový displej mobilu. Když klikáte na ikony a tlačítka v grafickém prostředí (okna, myš), jste v roli běžného uživatele, který si vybírá z předem připravené nabídky. Když ale sednete k terminálu, mluvíte s počítačem napřímo – zadáte přesný textový příkaz a počítač jej okamžitě vykoná. Je to nejrychlejší cesta pod kapotu operačního systému bez zbytečných klikacích oklik.
 * **Odborně:** **Konzole / Terminál (CLI – Command Line Interface)** je textové uživatelské rozhraní sloužící k zadávání příkazů operačnímu systému a spouštění programů bez grafického rozhraní (GUI).
