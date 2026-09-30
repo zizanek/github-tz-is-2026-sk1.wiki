@@ -73,7 +73,7 @@ while (again.ToLower() == "a")
     Console.WriteLine();
 
     // 7. Dotaz na opakování programu
-    Console.Write("Pro opakování programu stiskněte 'a' a potvrďte Enterem: ");
+    Console.Write("Pro opakování programu stiskněte 'a' a potvrďte klávesou Enter: ");
     again = Console.ReadLine() ?? "";
 }
 ```
