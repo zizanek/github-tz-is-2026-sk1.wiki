@@ -5,12 +5,9 @@
 Pokud využíváme školní počítače se sdíleným profilem Windows, je nutné na začátku i na konci hodiny zkontrolovat, zda v systému nezůstalo uložené přihlášení do GitHubu.
 
 ### Postup:
-1. Otevřeme **Ovládací panely**.
-2. Klikneme na **Uživatelské účty**.
-3. Otevřeme **Správce pověření** (Credential Manager).
-4. Zvolíme **Pověření systému Windows** (Windows Credentials).
-5. V sekci **Obecná pověření** (Generic Credentials) najdeme položky související s `git:https://github.com` nebo `github.com`.
-6. Tyto položky rozklikneme a zvolíme **Odebrat**.
+1. Otevřeme **Správce pověření** (Credential Manager).
+2. V sekci **Přihlašovací údaje systému Windows** najdeme položky související s `git:https://github.com` nebo `github.com`.
+3. Tyto položky rozklikneme a zvolíme **Odebrat**.
    - Tím zajistíme, že na počítači nezůstane aktivní token či přihlášení jiného studenta.
 
 ### Doporučení:
