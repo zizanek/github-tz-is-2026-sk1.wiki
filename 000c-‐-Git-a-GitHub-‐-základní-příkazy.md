@@ -24,9 +24,8 @@ Při práci ve Visual Studio Code se v praxi nejlépe osvědčuje **hybridní p�
   - **Vizuální kontrola změn (Diff):** Kliknutím na změněný soubor ihned vidíte barevně odlišené úpravy (zeleně přidané, červeně smazané řádky).
   - **Příprava změn (Staging):** Kliknutí na ikonku `+` u konkrétního souboru nebo u celé sekce *Changes*.
   - **Rychlé uložení a odeslání (Commit & Push):**
-  - Po napsání zprávy commitu do textového pole stačí kliknout na šipku u hlavního modrého tlačítka a zvolit **Commit & Push** (případně následně kliknout na **Sync Changes**).
-  - Tím se kód v jednom kroku zapíše do lokální historie a ihned odešle na GitHub bez nutnosti psát příkazy do konzole.
-- **Řešení konfliktů při slučování (Merge Conflicts):** VS Code přímo v editoru nabízí přehledná tlačítka (*Accept Current Change*, *Accept Incoming Change*, *Accept Both*).
+  - Po napsání zprávy commitu do textového pole stačí kliknout na šipku u hlavního modrého tlačítka a zvolit **Commit & Push** (případně následně kliknout na **Sync Changes**). Tím se kód v jednom kroku zapíše do lokální historie a ihned odešle na GitHub bez nutnosti psát příkazy do konzole.
+  - **Řešení konfliktů při slučování (Merge Conflicts):** VS Code přímo v editoru nabízí přehledná tlačítka (*Accept Current Change*, *Accept Incoming Change*, *Accept Both*).
 - **Co je spolehlivější psát v terminálu:**
   - Klonování repozitáře a správa identit (`git clone`, `git config`).
   - Práce s větvemi (`git switch`, `git merge`).
