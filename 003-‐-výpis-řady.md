@@ -108,7 +108,7 @@ while (again.ToLower() == "a")
     }
     else
     {
-        Console.WriteLine("První číslo je větší než poslední — pro vzestupnou řadu nelze vypsat žádné prvky.");
+        Console.WriteLine("První číslo je větší než poslední. Tento program umí vypsat pouze vzestupnou řadu (od menšího k většímu).");
     }
 
     // 6. Dotaz na opakování
