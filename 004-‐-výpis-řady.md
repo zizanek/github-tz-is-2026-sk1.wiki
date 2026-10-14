@@ -5,10 +5,10 @@ Než začneme psát konkrétní řádky kódu, je důležité pochopit, jak je v
 Téměř každý algoritmus se v zásadě skládá ze tří až čtyř navazujících fází:
 
 ```
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│     VSTUP       │ ──> │     LOGIKA      │ ──> │     VÝSTUP      │
-│ (Input / Data)  │     │  (Algoritmus)   │     │ (Output / Zobra)│
-└─────────────────┘     └─────────────────┘     └─────────────────┘
+┌─────────────────┐     ┌─────────────────┐     ┌─────────────────────┐
+│     VSTUP       │ ──> │     LOGIKA      │ ──> │     VÝSTUP          │
+│ (Input / Data)  │     │  (Algoritmus)   │     │ (Output / Zobrazení)│
+└─────────────────┘     └─────────────────┘     └─────────────────────┘
          ▲                                               │
          └──────────── [ŘÍDICÍ SMYČKA / OPAKOVÁNÍ] ──────┘
 ```
