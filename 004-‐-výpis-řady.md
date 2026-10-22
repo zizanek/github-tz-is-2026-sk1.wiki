@@ -255,7 +255,7 @@ Moderní C# klade velký důraz na bezpečnost práce s pamětí:
 
 ## 8. Jak přemýšlet jako programátor: Jak sestavit algoritmus cyklu
 
-Pro začátečníka bývá nejtěžší přejít od zadání úlohy k funkčnímu kódu. Když se podíváte na samotné jádro výpisu, má pouhých 5 řádků:
+Pro začátečníka bývá nejtěžší přejít od zadání úlohy k funkčnímu kódu. Když se podíváte na samotné jádro výpisu, má pouhých 6 řádků (včetně složených závorek):
 
 ```csharp
 int current = first;
