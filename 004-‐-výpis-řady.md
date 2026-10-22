@@ -252,3 +252,79 @@ Ačkoliv texty vypisované uživateli jsou v češtině, zdrojový kód píšeme
 Moderní C# klade velký důraz na bezpečnost práce s pamětí:
 * Metoda `Console.ReadLine()` může za určitých okolností vrátit prázdný odkaz (`null`).
 * Použitím operátoru sloučení s hodnotou null (`?? ""`) předcházíme pádům na `NullReferenceException` a zbavujeme kód varování kompilátoru.
+
+## 8. Jak přemýšlet jako programátor: Jak sestavit algoritmus cyklu
+
+Pro začátečníka bývá nejtěžší přejít od zadání úlohy k funkčnímu kódu. Když se podíváte na samotné jádro výpisu, má pouhých 5 řádků:
+
+```csharp
+int current = first;
+while (current <= last)
+{
+    Console.WriteLine(current);
+    current += step; // ekvivalent zápisu: current = current + step;
+}
+```
+
+Jak na tuto konstrukci přijít z hlavy? Stačí si položit **4 základní otázky**, které fungují pro jakýkoliv cyklus v programování:
+
+---
+
+### Krok 1: Kde začínám? (Inicializace)
+Než se cyklus rozběhne, musíme si připravit výchozí stav.
+* **Otázka:** *„Jaká je hodnota úplně prvního čísla, které chci zpracovat?“*
+* **Odpověď:** Hodnota, kterou uživatel uložil do proměnné `first`.
+* **Kód:** Vytvoříme si pracovní proměnnou (kurzor / počítadlo):
+  ```csharp
+  int current = first;
+  ```
+  *(Poznámka: Neupravujeme přímo proměnnou `first`, abychom si nezničili původní zadanou hodnotu pro případný další výpis).*
+
+---
+
+### Krok 2: Dokdy má cyklus pokračovat? (Podmínka běhu)
+V C# klíčové slovo `while` znamená **„DOKUD PLATÍ, ŽE...“**, nikoliv *„AŽ NASTANE...“*.
+* **Otázka:** *„Za jaké podmínky má program ještě vypsat další číslo?“*
+* **Častá chyba začátečníků:** Přemýšlí nad tím, kdy má cyklus skončit (*„skonči, až bude current větší než last“* $\rightarrow$ `current > last`).
+* **Správný postup:** Podmínku musíme formulovat pro stav, kdy má cyklus **ještě běžet**: *„Běž, dokud je aktuální číslo menší nebo rovno cíli.“*
+* **Kód:**
+  ```csharp
+  while (current <= last)
+  ```
+
+---
+
+### Krok 3: Co se má stát v jednom kroku? (Tělo cyklu)
+Soustřeďte se vždy pouze na **jeden jediný okamžik**, jako by program dělal jen jeden krok:
+* **Otázka:** *„Co mám s aktuálním číslem udělat teď a tady?“*
+* **Odpověď:** Zobrazit ho uživateli na obrazovce.
+* **Kód:**
+  ```csharp
+  Console.WriteLine(current);
+  ```
+
+---
+
+### Krok 4: Jak se posunu dál? (Krokování / Posun)
+Každý cyklus se musí posouvat směrem k ukončovací podmínce, jinak vznikne **nekonečná smyčka** (program zamrzne).
+* **Otázka:** *„Jak se dostanu k následujícímu číslu v řadě?“*
+* **Odpověď:** K aktuální hodnotě přičtu zadanou diferenci `step`.
+* **Kód:**
+  ```csharp
+  current += step;
+  ```
+
+---
+
+### Shrnutí postupu na mentálním modelu:
+
+Kdykoliv stojíte před prázdným monitorem a potřebujete navrhnout cyklus, vezměte si tužku a papír a projděte si tuto tabulku:
+
+| Fáze návrhu | Otázka pro vás | Konkrétní kód v C# |
+| :--- | :--- | :--- |
+| **1. Start** | Z jakého čísla vycházím? | `int current = first;` |
+| **2. Podmínka** | Dokud platí co, má program pokračovat? | `while (current <= last)` |
+| **3. Akce** | Co přesně chci v tomto jednom kroku provést? | `Console.WriteLine(current);` |
+| **4. Krok vpřed** | Co musím změnit, abych se přiblížil ke konci? | `current += step;` |
+
+Pokud si tyto 4 otázky zautomatizujete, dokážete bezpečně sestavit jakýkoliv cyklus – ať už půjde o počítání splátek, rozklad čísla na cifry nebo vykreslování herní grafiky.
