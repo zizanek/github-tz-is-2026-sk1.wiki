@@ -1,6 +1,6 @@
 # Úvod do polí v jazyce C# (Arrays)
 
-Jednorozměrná pole představují první krok od práce s jednotlivými samostatnými proměnnými k práci s **kolekcemi dat**. Tento materiál slouží jako výkladový přehled a referenční list pro studenty.
+Jednorozměrná pole představují první krok od práce s jednotlivými samostatnými proměnnými k práci s **kolekcemi dat**. Tento materiál slouží jako základní výkladový přehled.
 
 ---
 
