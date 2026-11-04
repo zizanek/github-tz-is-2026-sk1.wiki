@@ -45,7 +45,7 @@ Vnější cyklus (i = 1 až výška):
 
 ---
 
-## 3. Úloha A: Obdélník (`program004a-obdelnik`)
+## 3. Úloha A: Obdélník
 
 ### Zadání:
 * Vstup: dvě přirozená čísla – šířka (`width`) a výška (`height`).
@@ -118,7 +118,7 @@ while (again.ToLower() == "a")
 
 ---
 
-## 4. Úloha B: Pravoúhlý trojúhelník (`program004b-pravouhly-trojuhelnik`)
+## 4. Úloha B: Pravoúhlý trojúhelník
 
 Tento úkol představuje zásadní skok v myšlení. Zatímco u obdélníku byla šířka na každém řádku stejná, u trojúhelníku **počet hvězdiček na řádku roste**.
 
