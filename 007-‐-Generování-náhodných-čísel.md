@@ -66,7 +66,7 @@ int x = RandomNumberGenerator.GetInt32(dm, hm + 1);
 | **`Random`** | Pseudonáhodná (*vypočítaná algoritmem*) | Blesková | Pole, hry, simulace hodu kostkou, školní úlohy |
 | **`RandomNumberGenerator`** | Kryptograficky silná (*těžko předvídatelná*) | Mírně pomalejší | Hesla, PINy, šifrovací klíče, bankovní tokeny |
 
-### Typické použití ve výuce:
+### Typické použití:
 1. **Generování náhodných čísel do pole** (např. pole 10 čísel pro procvičení hledání minima/maxima).
 2. **Simulace hodu hrací kostkou** (`randomNumber.Next(1, 7)`).
 3. **Výběr náhodného prvku ze seznamu** (`randomNumber.Next(0, pole.Length)`).
