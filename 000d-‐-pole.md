@@ -34,19 +34,21 @@ int[] temperatures = [12, 15, 14, 18, 20, 17, 13];
 
 Pole v C# má **pevnou délku**, kterou musíme znát při jeho vytvoření (alokaci v paměti).
 
+Pokud vezmeme naše naměřené teploty ze 7 dní v týdnu (`temperatures`), v paměti počítače budou uspořádány takto:
+
 ```
-Index:       [0]      [1]      [2]      [3]      [4]
-          ┌────────┬────────┬────────┬────────┬────────┐
-Hodnota:  │   10   │   25   │  -4    │   88   │   15   │
-          └────────┴────────┴────────┴────────┴────────┘
-Délka (Length): 5 prvků
-První prvek: pole[0]
-Poslední prvek: pole[pole.Length - 1] (zde pole[4])
+Index:         [0]      [1]      [2]      [3]      [4]      [5]      [6]
+            ┌────────┬────────┬────────┬────────┬────────┬────────┬────────┐
+Hodnota:    │   12   │   15   │   14   │   18   │   20   │   17   │   13   │
+            └────────┴────────┴────────┴────────┴────────┴────────┴────────┘
+Délka (Length): 7 prvků
+První prvek (pondělí):   temperatures[0] == 12
+Poslední prvek (neděle): temperatures[temperatures.Length - 1] (zde temperatures[6] == 13)
 ```
 
 ### Zlatá pravidla polí:
 1. **Indexujeme vždy od 0:** První prvek je na pozici `0`, druhý na `1`.
-2. **Poslední prvek má index `Length - 1`:** Pokud má pole délku 5, indexy jsou `0, 1, 2, 3, 4`.
+2. **Poslední prvek má index `Length - 1`:** Pokud má pole délku 7, indexy jsou `0, 1, 2, 3, 4, 5, 6`.
 3. **Pevná velikost:** Jakmile je pole jednou v paměti vytvořeno, jeho délku nelze za běhu zvětšit ani zmenšit.
 
 ---
