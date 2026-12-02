@@ -24,7 +24,7 @@ Nejde o řízení skutečných lamp. Pohyb chodců nahrazuje údaje z pohybovýc
 
 ## 2. Rozbor řešení a plán vývoje
 
-Projekt budeme vytvářet **iterativně**. Nejprve vytvoříme nejjednodušší funkční verzi (MVP – Minimum Viable Product). Každé další rozšíření bude navazovat na předchozí funkční verzi.
+Projekt budeme vytvářet **iterativně**. Nejprve vytvoříme nejjednodušší funkční verzi (MVP – **Minimum Viable Product**). Každé další rozšíření bude navazovat na předchozí funkční verzi.
 
 | Etapa | Obsah | Stav |
 | --- | --- | --- |
