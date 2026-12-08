@@ -321,9 +321,32 @@ Na Wiki ponecháme dokumentaci a zdrojové kódy předchozích etap.
 | --- | --- |
 | Plán etapy | Pohyb chodce šipkami a překreslování konzole. |
 | Implementace | Připraven vnitřní cyklus simulace, čtení klávesnice a kontrola hranic ulice. Algoritmus osvětlení zůstal zachován. |
-| Výsledky testování | Doplníme po spuštění aplikace. |
-| Zjištěné problémy a zpětná vazba | Doplníme po ověření programu. |
-| Změna původního plánu | Zatím žádná. Pro tuto etapu záměrně volíme jednoduché blokující čtení klávesnice. |
+| Výsledky testování | Program byl prakticky spuštěn a podle zpětné vazby funguje. Výsledky jednotlivých testovacích scénářů zatím nebyly samostatně zaznamenány. |
+| Zjištěné problémy a zpětná vazba | Při pohybu chodce obrazovka problikává kvůli opakovanému volání `Console.Clear()`. |
+| Změna původního plánu | Vkládáme novou etapu 5 zaměřenou na optimalizaci vykreslování konzole. |
 | Následující krok | Odstupňování intenzity osvětlení podle vzdálenosti od chodce. |
 
-Příkladem možné agilní změny je vložení mezietapy zaměřené na omezení blikání konzole pomocí `Console.SetCursorPosition()`, pokud se při testování ukáže, že opakované použití `Console.Clear()` není dostatečně komfortní. O případné změně rozhodneme až na základě skutečné zkušenosti s programem.
+#### Agilní reakce na výsledky testování
+
+Při praktickém spuštění třetí etapy jsme zjistili, že program funguje, ale při překreslování konzole dochází k problikávání obrazovky. Příčinou je opakované volání `Console.Clear()`.
+
+Na základě této zpětné vazby upravujeme původní plán vývoje. Čtvrtou etapu ponecháme beze změny a následně vložíme novou pátou etapu zaměřenou na optimalizaci vykreslování pomocí `Console.SetCursorPosition()`, případně skrytí kurzoru a přepisování pouze změněných částí výstupu.
+
+Jde o praktický příklad **agilního přístupu**: na základě zkušeností s funkční verzí programu měníme plán dalších iterací. Funkční třetí etapu ani její zdrojový kód nyní nepřepisujeme.
+
+### 5.11 Aktualizovaný plán vývoje
+
+| Etapa | Obsah | Stav |
+| --- | --- | --- |
+| 1 | Rozsvícení jedné lampy | Dokončeno |
+| 2 | Rozsvícení sousedních lamp | Dokončeno |
+| 3 | Interaktivní pohyb chodce pomocí šipek | Dokončeno |
+| 4 | Odstupňovaná intenzita osvětlení podle vzdálenosti od chodce | Následující etapa |
+| 5 | Optimalizace vykreslování konzole – odstranění nebo omezení problikávání | Nově vložená etapa |
+| 6 | Plynulé rozsvěcení a stmívání lamp v čase | Plánováno |
+| 7 | Více nezávislých chodců | Plánováno |
+| 8 | Statistiky spotřeby a úspory elektrické energie | Plánováno |
+
+V etapě 4 budeme řešit intenzitu světla v závislosti na vzdálenosti (100 %, 75 %, 50 %, 25 % a základních 15 %). V etapě 6 se naopak zaměříme na postupnou změnu intenzity v čase. Jde o dva odlišné algoritmické problémy.
+
+Aktualizovaný plán není neměnný. Po každé další etapě jej můžeme znovu upravit na základě testování, zpětné vazby a nových požadavků.
