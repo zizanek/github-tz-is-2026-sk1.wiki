@@ -218,3 +218,81 @@ while (again.ToLower() == "a")
     again = Console.ReadLine() ?? "";
 }
 ```
+
+## 6. Vývojový diagram celého programu
+
+Diagram znázorňuje přesný tok řízení od načtení a ověření vstupů přes generování pole, sestupný Bubble sort a filtraci duplicit až po výběr tří libovolných pozic a cyklus opakování.
+
+```mermaid
+flowchart TD
+    Start([Začátek programu]) --> InitAgain["again = 'a'"]
+    InitAgain --> MainLoop{"again.ToLower() == 'a'?"}
+    MainLoop -- Ne --> End([Konec programu])
+
+    MainLoop -- Ano --> Clear["Console.Clear() a výpis hlavičky"]
+    Clear --> InN[/"Načti n (while: int.TryParse && n > 0)"/]
+    InN --> InLow[/"Načti lowerBound (while: int.TryParse)"/]
+    InLow --> InHigh[/"Načti upperBound (while: int.TryParse && upperBound >= lowerBound)"/]
+
+    subgraph Gen ["1. Generování dat"]
+        InHigh --> Alloc["int[] myRandNumbs = new int[n]<br/>i = 0"]
+        Alloc --> GenCond{"i < myRandNumbs.Length?"}
+        GenCond -- Ano --> GenStep["myRandNumbs[i] = Next(lowerBound, upperBound + 1)<br/>Vypiš myRandNumbs[i]; i++"]
+        GenStep --> GenCond
+    end
+
+    subgraph Sort ["2. Řazení Bubble sort (sestupně)"]
+        GenCond -- Ne --> OutInit["i = 0"]
+        OutInit --> OutCond{"i < n - 1?"}
+        OutCond -- Ano --> InInit["j = 0"]
+        InInit --> InCond{"j < n - 1 - i?"}
+        InCond -- Ne --> OutInc["i++"]
+        OutInc --> OutCond
+        InCond -- Ano --> SwapCond{"myRandNumbs[j] < myRandNumbs[j + 1]?"}
+        SwapCond -- Ano --> Swap["tmp = myRandNumbs[j + 1]<br/>myRandNumbs[j + 1] = myRandNumbs[j]<br/>myRandNumbs[j] = tmp"]
+        SwapCond -- Ne --> InInc["j++"]
+        Swap --> InInc
+        InInc --> InCond
+        OutCond -- Ne --> PrintSorted["Výpis sestupně seřazeného pole"]
+    end
+
+    subgraph Filter ["3. Filtrace unikátních hodnot"]
+        PrintSorted --> UniqInit["uniqueNumbers = new int[n]<br/>uniqueNumbers[0] = myRandNumbs[0]<br/>uniqueCount = 1; i = 1"]
+        UniqInit --> UniqCond{"i < n?"}
+        UniqCond -- Ano --> DiffCond{"myRandNumbs[i] != myRandNumbs[i - 1]?"}
+        DiffCond -- Ano --> AddUniq["uniqueNumbers[uniqueCount] = myRandNumbs[i]<br/>uniqueCount++"]
+        DiffCond -- Ne --> UniqInc["i++"]
+        AddUniq --> UniqInc
+        UniqInc --> UniqCond
+        UniqCond -- Ne --> PrintUniq["Výpis uniqueNumbers (0 až uniqueCount - 1)"]
+    end
+
+    subgraph Podium ["4. Stupně vítězů (výběr 3 pozic)"]
+        PrintUniq --> PodInInit["places = new int[3]; i = 0"]
+        PodInInit --> PodInCond{"i < 3?"}
+        PodInCond -- Ano --> ReadPlace[/"Načti places[i]<br/>(while: TryParse && 1 <= places[i] <= uniqueCount)"/]
+        ReadPlace --> PodInInc["i++"]
+        PodInInc --> PodInCond
+        PodInCond -- Ne --> PodOutInit["i = 0"]
+        PodOutInit --> PodOutCond{"i < 3?"}
+        PodOutCond -- Ano --> PrintPlace["selectedPlace = places[i]<br/>valueAtPlace = uniqueNumbers[selectedPlace - 1]<br/>Vypiš: selectedPlace. místo: valueAtPlace<br/>i++"]
+        PrintPlace --> PodOutCond
+    end
+
+    PodOutCond -- Ne --> AskAgain[/"Dotaz: Chcete program spustit znovu? (again)"/]
+    AskAgain --> MainLoop
+```
+
+### Detail: Získání unikátních hodnot ze seřazeného pole
+
+```mermaid
+flowchart TD
+    S([Vstup: seřazené pole myRandNumbs o délce n]) --> A["uniqueNumbers = new int[n]<br/>uniqueNumbers[0] = myRandNumbs[0]<br/>uniqueCount = 1<br/>i = 1"]
+    A --> B{"i < n ?"}
+    B -- Ne --> E(["Výstup: pole uniqueNumbers<br/>s platným počtem uniqueCount prvků"])
+    B -- Ano --> C{"myRandNumbs[i] != myRandNumbs[i - 1] ?"}
+    C -- Ne --> D["i++"]
+    C -- Ano --> F["uniqueNumbers[uniqueCount] = myRandNumbs[i]<br/>uniqueCount++"]
+    F --> D
+    D --> B
+```
