@@ -1,6 +1,6 @@
 # NSD, NSN a navázaný obrazec (Generátor pseudonáhodných čísel)
 
-Tento studijní materiál navazuje na základní **generátor pseudonáhodných čísel**. Ukazuje, jak z vygenerovaného pole vybrat konkrétní prvky (např. maximum a minimum, nebo první a poslední prvek), vypočítat jejich **největší společný dělitel (NSD)** pomocí **Euklidova algoritmu**, následně **nejmenší společný násobek (NSN)** a oba výsledky využít jako rozměry pro vykreslení textového obrazce v konzoli.
+Tento studijní materiál navazuje na základní **generátor pseudonáhodných čísel**. Ukazuje, jak z vygenerovaného pole vybrat konkrétní prvky (např. první a poslední prvek), vypočítat jejich **největší společný dělitel (NSD)** pomocí **Euklidova algoritmu**, následně **nejmenší společný násobek (NSN)** a oba výsledky využít jako rozměry pro vykreslení textového obrazce v konzoli.
 
 ---
 
@@ -16,14 +16,14 @@ Navážete na stávající generátor pseudonáhodných čísel (`myRandNumbs` o
    - *Ošetření okrajových případů:* NSD a NSN počítejte pro kladná přirozená čísla (u záporných čísel použijte absolutní hodnotu `Math.Abs()`; pokud je alespoň jedno z čísel rovno `0`, program na to upozorní a výpočet neprovede).
 3. **Vykreslení obrazce řízeného výsledky:**
    - Vypočítané **NSD** určí **šířku** obrazce a vypočítané **NSN** určí **výšku** obrazce – **dutého obdélníku** tvořeného znakem `*`.
-   - *Ošetření rozměrů:* Aby se obrazec rozumně vykreslil v konzoli, vykreslete jej pouze tehdy, pokud jsou oba rozměry alespoň `2` a výška nepřesáhne rozumný limit konzole (např. `NSN <= 40`).
+   - *Ošetření rozměrů:* Aby se obrazec rozumně vykreslil v konzoli, vykreslete jej pouze tehdy, pokud jsou oba rozměry alespoň `2` ($\text{NSD} \ge 2$ a $\text{NSN} \ge 2$) a výška nepřesáhne rozumný limit konzole (např. $\text{NSN} \le 40$).
 
 ---
 
 ## 2. Klíčové programátorské principy a záludnosti
 
 ### A. Euklidův algoritmus pro výpočet NSD
-Euklidův algoritmus je jedním z nejstarších a nejefektivnějších algoritmů v informatice. Funguje ve dvou variantách – pro praxi v C# je nejrychlejší **varianta se zbytkem po dělení (`%`)**:
+Euklidův algoritmus funguje ve dvou variantách – pro praxi v C# je nejrychlejší **varianta se zbytkem po dělení (`%`)**:
 
 1. Dokud druhé číslo $b \neq 0$:
    - Uložíme si zbytek po dělení: `remainder = a % b`
@@ -52,7 +52,23 @@ Pro každý řádek `row` (od `1` do `height`) a každý sloupec `col` (od `1` d
 
 ---
 
-## 3. Vývojový diagram algoritmu
+## 3. Tipy pro testování programu
+
+Protože se vstupní čísla generují náhodně, velmi snadno nastane situace, kdy jsou dvě náhodná čísla **nesoudělná** ($\text{NSD} = 1$, což nevykreslí dutý obdélník se šířkou $\ge 2$) nebo mají naopak příliš velký společný násobek ($\text{NSN} > 40$). Při testování svého řešení vyzkoušejte tyto konkrétní scénáře:
+
+| Scénář testování | Doporučené vstupy (`n`, `lowerBound`, `upperBound`) | Co tím ověříte |
+| :--- | :--- | :--- |
+| **1. Ideální vykreslení obrazce** | `n = 5`, `lowerBound = 4`, `upperBound = 12` *(případně `2` až `10`)* | Malý rozsah s větším podílem sudých čísel zvýší pravděpodobnost, že $\text{NSD} \ge 2$ (např. `2`, `4`, `6`) a zároveň $\text{NSN} \le 40$ (např. $\text{NSD}(6, 12) = 6$, $\text{NSN}(6, 12) = 12$). |
+| **2. Nesoudělná čísla ($\text{NSD} = 1$)** | `n = 5`, `lowerBound = 7`, `upperBound = 13` | Ověříte, že pro čísla s $\text{NSD} = 1$ (např. `7` a `11`) program správně vypíše `NSD = 1`, `NSN = 77` a obrazec **nevykreslí** (vypíše upozornění). |
+| **3. Příliš velký obrazec ($\text{NSN} > 40$)** | `n = 5`, `lowerBound = 20`, `upperBound = 40` | I když vyjdou soudělná čísla (např. `24` a `36` mají $\text{NSD} = 12$), jejich $\text{NSN} = 72$ překročí limit `40` – ověříte horní ochranu konzole. |
+| **4. Hraniční stav s nulou** | `n = 5`, `lowerBound = 0`, `upperBound = 2` | Jakmile padne na první nebo poslední pozici `0`, program nesmí spadnout na dělení nulou (`DivideByZeroException`), ale vypíše chybovou hlášku. |
+| **5. Záporná čísla** | `n = 5`, `lowerBound = -12`, `upperBound = -4` | Ověříte správnou funkci `Math.Abs()` – NSD i NSN musí vyjít kladné a obrazec se korektně vykreslí. |
+
+> **Tip pro rychlé ladění:** Pokud se vám nedaří náhodně trefit kombinaci pro vykreslení obrazce, dočasně si v kódu přepněte generátor na pevný *seed* (např. `Random myRandNumb = new Random(50);`) nebo si zadejte `lowerBound = 6` a `upperBound = 6` (pak vyjde $\text{NSD}(6, 6) = 6$ a $\text{NSN}(6, 6) = 6$ na první pokus). Před odevzdáním nezapomeňte vrátit standardní `new Random()`.
+
+---
+
+## 4. Vývojový diagram algoritmu
 
 ```mermaid
 flowchart TD
@@ -81,7 +97,7 @@ flowchart TD
 
 ---
 
-## 4. Kompletní vzorový kód (C#)
+## 5. Kompletní vzorový kód (C#)
 
 ```csharp
 string again = "a";
