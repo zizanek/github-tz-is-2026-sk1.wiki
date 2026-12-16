@@ -1,6 +1,6 @@
 # Kombinovaná úloha (Zkušební zadání před zápočtovým testem)
 
-Tento studijní materiál spojuje dílčí algoritmy do jednoho uceleného programu, který svým rozsahem a strukturou odpovídá zadání zápočtového testu. Program navazuje na základní **generátor pseudonáhodných čísel** a kombinuje hledání extrémů a jejich pozic, řazení pole algoritmem **Shaker sort** (v kódu je v komentáři připraven i klasický **Bubble sort**), práci s unikátním pořadím (odstranění duplicit), výpočet mediánu, převod do dvojkové soustavy a vykreslení složeného obrazce (kříže)[cite: 2].
+Tento studijní materiál spojuje dílčí algoritmy do jednoho uceleného programu, který svým rozsahem a strukturou odpovídá zadání zápočtového testu. Program navazuje na základní **generátor pseudonáhodných čísel** a kombinuje hledání extrémů a jejich pozic, řazení pole algoritmem **Shaker sort** (v kódu je v komentáři připraven i klasický **Bubble sort**), práci s unikátním pořadím (odstranění duplicit), výpočet mediánu, převod do dvojkové soustavy a vykreslení složeného obrazce (kříže).
 
 ---
 
@@ -8,12 +8,12 @@ Tento studijní materiál spojuje dílčí algoritmy do jednoho uceleného progr
 
 Na základě vygenerovaného pole pseudonáhodných čísel o délce $n$ z intervalu $\langle \text{dm}; \text{hm} \rangle$ realizujte následující kroky:
 
-1. **Extrémy a jejich pozice:** Určete **maximum** a **minimum** a vypište **všechny jejich pozice** (indexy od `0`) v původním vygenerovaném poli[cite: 2].
-2. **Seřazení pole:** Pole seřaďte **sestupně** (od největšího po nejmenší) – primárně algoritmem **Shaker sort** (případně **Bubble sort**)[cite: 2].
-3. **Unikátní pořadí:** Ze seřazeného pole určete **druhé, třetí a čtvrté největší číslo** (duplicitní hodnoty se do pořadí započítávají pouze jednou)[cite: 2].
-4. **Medián:** Určete **medián** vygenerovaných čísel[cite: 2].
-5. **Převod do dvojkové soustavy:** **Čtvrté největší číslo** převeďte z desítkové soustavy do **binární (dvojkové) soustavy** bez použití vestavěných převodních funkcí[cite: 2].
-6. **Obrazec (kříž):** Vykreslete symetrický obrazec složený ze znaků `* ` (hvězdička s mezerou), jehož **výška = medián** a **šířka = třetí největší číslo**[cite: 2].
+1. **Extrémy a jejich pozice:** Určete **maximum** a **minimum** a vypište **všechny jejich pozice** (indexy od `0`) v původním vygenerovaném poli.
+2. **Seřazení pole:** Pole seřaďte **sestupně** (od největšího po nejmenší) – primárně algoritmem **Shaker sort** (případně **Bubble sort**).
+3. **Unikátní pořadí:** Ze seřazeného pole určete **druhé, třetí a čtvrté největší číslo** (duplicitní hodnoty se do pořadí započítávají pouze jednou).
+4. **Medián:** Určete **medián** vygenerovaných čísel.
+5. **Převod do dvojkové soustavy:** **Čtvrté největší číslo** převeďte z desítkové soustavy do **binární (dvojkové) soustavy** bez použití vestavěných převodních funkcí.
+6. **Obrazec (kříž):** Vykreslete symetrický obrazec složený ze znaků `* ` (hvězdička s mezerou), jehož **výška = medián** a **šířka = třetí největší číslo**.
 
 **Ukázka požadovaného chování (pro vstup `n = 15, dm = 0, hm = 10`):**
 ```text
@@ -94,6 +94,36 @@ Obrazec se dělí svisle na tři pásma podle proměnné `part = height / 3`:
 Vodorovně se šířka středního sloupce (`smallWidth`) přizpůsobuje paritě celkové šířky `width`, aby byl kříž vždy symetrický:
 - Pro **sudou šířku** (např. `width = 6`) má střední sloupec **2 hvězdičky** (`smallWidth = 2`, odsazení `(6 - 2) / 2 = 2`).
 - Pro **lichou šířku** (např. `width = 7`) má střední sloupec **3 hvězdičky** (`smallWidth = 3`, odsazení `(7 - 3) / 2 = 2`).
+
+### E. Zkrácený zápis podmínky – ternární operátor (`? :`)
+V kódu při výpisu 2., 3. a 4. největšího čísla narazíte na jednořádkový zápis se znaky `?` a `:`:
+
+```csharp
+Console.WriteLine(uniqueCount >= 2 ? $"Druhé největší číslo: {second}" : "Druhé největší číslo v poli neexistuje.");
+```
+
+Tomuto zápisu se říká **ternární operátor** (protože pracuje se třemi částmi) a jde pouze o **zkrácený zápis klasického `if – else`**, který vrací jednu ze dvou hodnot přímo dovnitř příkazu:
+
+```text
+podmínka ? hodnota_když_platí_(true) : hodnota_když_neplatí_(false)
+```
+
+* Před otazníkem (`?`) je **logická podmínka** (`uniqueCount >= 2`).
+* Mezi otazníkem (`?`) a dvojtečkou (`:`) je výsledek pro případ, že podmínka **platí** (`true`).
+* Za dvojtečkou (`:`) je výsledek pro případ, že podmínka **neplatí** (`false`).
+
+**Úplně stejný kód zapsaný klasicky pomocí `if – else`:**
+```csharp
+if (uniqueCount >= 2)
+{
+    Console.WriteLine($"Druhé největší číslo: {second}");
+}
+else
+{
+    Console.WriteLine("Druhé největší číslo v poli neexistuje (málo unikátních hodnot).");
+}
+```
+*(Oba zápisy dělají naprosto totéž – v testu můžete bez obav použít klasický `if – else`.)*
 
 ---
 
@@ -347,6 +377,9 @@ while (again.ToLower() == "a")
     Console.WriteLine();
     Console.WriteLine();
     Console.WriteLine("=================================================");
+
+    // Výpis pomocí ternárního operátoru (podmínka ? když_platí : když_neplatí)
+    // Ekvivalent klasického větvení if (uniqueCount >= 2) { ... } else { ... }
     Console.WriteLine(uniqueCount >= 2 ? $"Druhé největší číslo: {second}" : "Druhé největší číslo v poli neexistuje (málo unikátních hodnot).");
     Console.WriteLine(uniqueCount >= 3 ? $"Třetí největší číslo: {third}" : "Třetí největší číslo v poli neexistuje (málo unikátních hodnot).");
     Console.WriteLine(uniqueCount >= 4 ? $"Čtvrté největší číslo: {fourth}" : "Čtvrté největší číslo v poli neexistuje (málo unikátních hodnot).");
