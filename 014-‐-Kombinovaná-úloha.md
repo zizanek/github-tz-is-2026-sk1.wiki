@@ -74,7 +74,19 @@ V kódu k tomu využíváme **jediný průchod seřazeným polem** pomocí dvou 
 | `5` | `7` | **Ano** (`7 != 8`) | `3` | `7` | Uložíme **`third = 7`** |
 | `6` | `6` | **Ano** (`6 != 7`) | `4` | `6` | Uložíme **`fourth = 6`** |
 
-> **Pozor na okrajový případ:** Pokud uživatel vygeneruje příliš málo unikátních hodnot (např. při vstupu `dm = 5, hm = 6` existují v poli maximálně dvě různá čísla), hodnota `uniqueCount` nikdy nedosáhne `3` nebo `4`. Vzorový kód proto kontroluje `uniqueCount >= 4` (resp. `>= 3`), aby program nepracoval s neplatnou nulou.
+> **Tip pro zápočtový test – libovolné $k$-té největší nebo nejmenší číslo:**  
+> Tento algoritmus je zcela obecný. Pokud se v zadání objeví požadavek najít třeba **7. nebo 8. největší** unikátní číslo, stačí změnit jediné číslo v podmínce:
+> ```csharp
+> if (uniqueCount == 8)
+> {
+>     eighth = numbs[i];
+>     break; // Jakmile najdeme hledané pořadí, cyklus rovnou ukončíme
+> }
+> ```
+> A u výpisu ověřit `if (uniqueCount >= 8)` (aby v poli vůbec existovalo alespoň 8 různých hodnot).  
+> Pokud zadání naopak požaduje **$k$-té nejmenší** číslo, stačí pole seřadit **vzestupně** (od nejmenšího po největší) a použít úplně stejný kód.
+
+> **Pozor na okrajový případ:** Pokud uživatel vygeneruje příliš málo unikátních hodnot (např. při vstupu `dm = 5, hm = 6` existují v poli maximálně dvě různá čísla), hodnota `uniqueCount` nikdy nedosáhne `3`, `4` nebo `8`. Vzorový kód proto kontroluje `uniqueCount >= 4` (resp. `>= 3`), aby program nepracoval s neplatnou nulou.
 
 ### C. Převod do dvojkové soustavy skládáním řetězce zleva
 Zde je využit zápis pomocí textového řetězce `string bin = ""`:
@@ -148,7 +160,7 @@ flowchart TD
     
     Sort --> UniqInit["uniqueCount = 0; lastValue = int.MinValue<br/>Průchod polem (i = 0 až n - 1)"]
     UniqInit --> UniqCheck{"numbs[i] != lastValue?"}
-    UniqCheck -- Ano --> UniqSave["uniqueCount++; lastValue = numbs[i]<br/>Ulož 2., 3. a 4. unikátní hodnotu"]
+    UniqCheck -- Ano --> UniqSave["uniqueCount++; lastValue = numbs[i]<br/>Ulož hledané unikátní pořadí (2., 3., 4. / k-té)"]
     UniqCheck -- Ne --> NextI["Další prvek i"]
     UniqSave --> NextI
     
@@ -349,6 +361,8 @@ while (again.ToLower() == "a")
     // Proměnná 'lastValue' uchovává poslední započítanou unikátní hodnotu.
     // Počáteční hodnota 'int.MinValue' zaručí, že hned první prvek numbs[0]
     // bude rozpoznán jako nová unikátní hodnota (s pořadím uniqueCount = 1).
+    // POZNÁMKA PRO TEST: Stejně snadno lze najít libovolné k-té největší číslo
+    // (např. pro 7. nebo 8. největší stačí změnit číslo v podmínce: uniqueCount == 8).
     int uniqueCount = 0;
     int lastValue = int.MinValue;
     int second = 0, third = 0, fourth = 0;
@@ -369,7 +383,7 @@ while (again.ToLower() == "a")
             else if (uniqueCount == 4)
             {
                 fourth = numbs[i];
-                break; // Čtvrté unikátní číslo už máme, zbytek pole nemusíme procházet
+                break; // Poslední hledané unikátní číslo už máme, zbytek pole nemusíme procházet
             }
         }
     }
